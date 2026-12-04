@@ -72,6 +72,9 @@ function auto_venv --on-variable PWD
 
     source "$target/bin/activate.fish"
     if set -q VIRTUAL_ENV
+        if test (path resolve "$VIRTUAL_ENV") != "$target"
+            echo "auto_venv: $target/bin/activate.fish points to $VIRTUAL_ENV (copied venv?). Fix: deactivate; rm -rf .venv; uv sync; then cd out and back in." >&2
+        end
         set -g __AUTO_VENV "$target"
     end
 end

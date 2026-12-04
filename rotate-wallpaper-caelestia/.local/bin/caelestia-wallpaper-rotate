@@ -2,23 +2,71 @@
 set -euo pipefail
 
 dir="${WALLPAPER_DIR:-$HOME/Pictures/Wallpapers}"
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia-wallpaper"
+state_file="$state_dir/played"
 
 if [[ ! -d "$dir" ]]; then
     echo "Error: Directory '$dir' does not exist." >&2
     exit 1
 fi
 
-# Fetch current wallpaper, default to empty if command fails or outputs nothing
-current="$(caelestia wallpaper 2>/dev/null || true)"
+mkdir -p "$state_dir"
+touch "$state_file"
 
-# Find files; use null-byte delimiters (-print0 / -z) for safe handling of special characters
-new="$(find "$dir" -type f \
-    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) \
-    ! -path "${current:-/dev/null}" -print0 | shuf -z -n 1 | tr -d '\0')"
+# Current wallpapers (NUL-delimited for safe filenames)
+mapfile -d '' all < <(find "$dir" -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -print0)
 
-if [[ -n "$new" ]]; then
-    caelestia wallpaper -f "$new"
-else
+if ((${#all[@]} == 0)); then
     echo "No suitable wallpaper found in '$dir'." >&2
     exit 1
 fi
+
+declare -A exists played
+for f in "${all[@]}"; do exists["$f"]=1; done
+
+# Load played list (in order), dropping files that no longer exist
+played_list=()
+last=""
+while IFS= read -r -d '' f; do
+    if [[ -n "${exists["$f"]+x}" && -z "${played["$f"]+x}" ]]; then
+        played["$f"]=1
+        played_list+=("$f")
+        last="$f"
+    fi
+done <"$state_file"
+
+# Candidates = not yet played this cycle
+candidates=()
+for f in "${all[@]}"; do
+    [[ -z "${played["$f"]+x}" ]] && candidates+=("$f")
+done
+
+# Cycle finished: start over, but don't repeat the last one immediately
+if ((${#candidates[@]} == 0)); then
+    played_list=()
+    for f in "${all[@]}"; do
+        if ((${#all[@]} == 1)) || [[ "$f" != "$last" ]]; then
+            candidates+=("$f")
+        fi
+    done
+fi
+
+new="${candidates[RANDOM % ${#candidates[@]}]}"
+
+# Record before applying so a failing/hanging file isn't retried forever
+played_list+=("$new")
+printf '%s\0' "${played_list[@]}" >"$state_file.tmp"
+mv "$state_file.tmp" "$state_file"
+
+# Theme hooks can hang (e.g. spawning a full Brave instance), so cap the runtime
+if ! timeout --kill-after=5 45 caelestia wallpaper -f "$new"; then
+    echo "Warning: caelestia did not finish cleanly (exit $?) for '$new'" >&2
+fi
+
+# caelestia fires off sudo helpers without waiting; let them finish
+# before systemd tears down the cgroup
+for _ in {1..40}; do
+    pgrep -f 'papirus-folders|tee /etc/brave/policies' >/dev/null || break
+    sleep 0.5
+done

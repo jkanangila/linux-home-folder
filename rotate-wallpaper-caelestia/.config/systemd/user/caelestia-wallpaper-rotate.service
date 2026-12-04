@@ -5,3 +5,4 @@ PartOf=graphical-session.target
 [Service]
 Type=oneshot
 ExecStart=%h/.local/bin/caelestia-wallpaper-rotate
+TimeoutStartSec=90
