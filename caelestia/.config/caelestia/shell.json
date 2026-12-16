@@ -2,116 +2,151 @@
     "appearance": {
         "font": {
             "scale": 0.75
-        },
-        "padding": {
-            "scale": 0.9
-        },
-        "rounding": {
-            "scale": 1
-        },
-        "spacing": {
-            "scale": 0.85
-        },
-        "transparency": {
-            "enabled": true
         }
     },
     "background": {
-        "wallpaperEnabled": true
+        "desktopIcons": {
+            "enabled": true,
+            "hideWithWindows": true,
+            "showLabels": true
+        },
+        "desktopWidgets": {
+            "enabled": true,
+            "entries": [
+            ]
+        },
+        "floorEqualizer": {
+            "enabled": true
+        },
+        "randomWallpaperOnStart": true,
+        "wallpaperCycle": true
     },
     "bar": {
-        "activeWindow": {
-            "compact": false,
-            "showOnHover": false
-        },
         "clock": {
-            "background": false,
-            "showDate": false
+            "showDate": false,
+            "showIcon": true
         },
-        "hideMiddleOnDesktop": true,
-        "mirrorPanels": false,
-        "persistent": false,
-        "popouts": {
-            "activeWindow": false,
-            "tray": false
-        },
-        "statusIcons": [
+        "entries": [
             {
                 "enabled": true,
-                "id": "lockStatus"
-            },
-            {
-                "enabled": false,
-                "id": "audio"
-            },
-            {
-                "enabled": false,
-                "id": "microphone"
+                "id": "logo"
             },
             {
                 "enabled": true,
-                "id": "kbLayout"
+                "id": "workspaces"
             },
             {
                 "enabled": true,
-                "id": "network"
+                "id": "spacer"
             },
             {
                 "enabled": true,
-                "id": "bluetooth"
+                "id": "activeWindow"
             },
             {
                 "enabled": true,
-                "id": "battery"
+                "id": "spacer"
+            },
+            {
+                "enabled": true,
+                "id": "recording"
+            },
+            {
+                "enabled": true,
+                "id": "downloads"
+            },
+            {
+                "enabled": true,
+                "id": "timer"
+            },
+            {
+                "enabled": true,
+                "id": "tray"
+            },
+            {
+                "enabled": true,
+                "id": "clock"
+            },
+            {
+                "enabled": true,
+                "id": "statusIcons"
+            },
+            {
+                "enabled": true,
+                "id": "power"
             }
         ],
         "tray": {
-            "background": false
+            "background": false,
+            "compact": false,
+            "recolour": false
         },
         "workspaces": {
-            "activeTrail": true,
-            "occupiedBg": false
+            "windowActions": true
         }
     },
     "border": {
-        "thickness": 4
+        "rounding": 25,
+        "smoothing": 20,
+        "thickness": 6
     },
     "dashboard": {
-        "analogueClock": false,
-        "dragThreshold": 20,
-        "enabled": true,
+        "performance": {
+            "graphColours": "Vibrant",
+            "graphView": true
+        },
         "showWeather": false
     },
     "general": {
         "apps": {
             "audio": [
                 "tauon"
+            ],
+            "browser": [
+                "brave"
+            ],
+            "terminal": [
+                "kitty"
             ]
         },
         "idle": {
-            "inhibitWhenAudio": false,
-            "lockBeforeSleep": false,
             "timeouts": [
+                {
+                    "enabled": true,
+                    "idleAction": "lock",
+                    "timeout": 7200
+                },
+                {
+                    "idleAction": "dpms off",
+                    "returnAction": "dpms on",
+                    "timeout": 300
+                },
+                {
+                    "enabled": false,
+                    "idleAction": [
+                        "suspendThenHibernate"
+                    ],
+                    "timeout": 600
+                }
             ]
-        }
+        },
+        "language": ""
     },
     "launcher": {
-        "aiApiKey": "AQ.Ab8RN6Ki0EneKWJRLIVMuPM7yixEULETF5nq74GfdRgYr6bUIA",
-        "aiBaseUrl": "",
-        "aiModel": "",
-        "enableAiSearch": true,
-        "enableClipboard": true,
-        "enabled": true,
-        "showOnHover": false,
-        "useFuzzy": {
-            "schemes": false
-        }
+        "enableClipboard": true
+    },
+    "lock": {
+        "useWallpaper": true
     },
     "notch": {
-        "align": "Center",
-        "enabled": true,
-        "showOnEmptyWorkspace": true,
-        "showWithWindows": true
+        "showWithWindows": false
+    },
+    "notifs": {
+        "sourceRules": [
+        ]
+    },
+    "overview": {
+        "enabled": true
     },
     "services": {
         "clockFormat": "TwentyFourHour",
@@ -119,32 +154,76 @@
         "defaultPlayer": "Tauon",
         "equalizer": true,
         "repoPath": "/home/jkanangila/cykler-caelestia",
+        "sensorUnits": "Celsius",
         "soundEffects": {
             "enabled": true
         },
         "weatherUnits": "Celsius"
     },
-    "session": {
-        "commands": {
-            "hibernate": [
-                "systemctl",
-                "hibernate"
-            ]
-        },
-        "enabled": true,
-        "icons": {
-            "hibernate": "bedtime"
-        }
-    },
     "sidebar": {
-        "enabled": true
+        "aiChat": false,
+        "dinoGame": true
     },
     "utilities": {
         "cards": {
-            "appVolumes": false,
             "keepAwake": false,
             "phoneShare": true,
             "recorder": false
+        },
+        "quickToggles": [
+            {
+                "enabled": true,
+                "id": "wifi",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "mic",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "timer",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "settings",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "lock",
+                "span": 1
+            },
+            {
+                "enabled": false,
+                "id": "gameMode",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "wallpaperPlaying",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "dnd",
+                "span": 1
+            },
+            {
+                "enabled": true,
+                "id": "vpn",
+                "span": 1
+            }
+        ],
+        "toasts": {
+            "fullscreen": "all"
         }
     }
 }

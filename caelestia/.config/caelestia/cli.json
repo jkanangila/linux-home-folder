@@ -26,18 +26,6 @@
           "obsidian"
         ],
         "move": true
-      },
-      "simplenote": {
-        "enable": true,
-        "match": [
-          {
-            "class": "simplenote"
-          }
-        ],
-        "command": [
-          "simplenote"
-        ],
-        "move": true
       }
     },
     "communication": {
@@ -70,5 +58,8 @@
         "move": true
       }
     }
+  },
+  "wallpaper": {
+    "postHook": "caelestia scheme set -v expressive"
   }
 }

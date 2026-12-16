@@ -1,6 +1,7 @@
 [user]
 	name = John Mulamba Kanangila
 	email = jkanangila@gmail.com
+	signingkey = 40087F00093DA7B3
 [init]
 	defaultBranch = main
 [core]
@@ -8,3 +9,9 @@
 	pager = delta
 [pull]
 	rebase = false
+[gpg]
+	format = openpgp
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
