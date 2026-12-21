@@ -12,42 +12,37 @@ hl.bind("SUPER + ALT + N", hl.dsp.exec_cmd("caelestia toggle notes"))
 -- Files
 hl.bind("SUPER + ALT + E", hl.dsp.exec_cmd("caelestia toggle files"))
 
+-- Secrets
+hl.bind("SUPER + ALT + K", hl.dsp.exec_cmd("caelestia toggle secrets"))
+
 -- ==========================================
 -- Window rules
 -- ==========================================
 
--- -- Music players
--- hl.window_rule({
--- 	match = { class = "^(strawberry)$" },
--- 	workspace = "special:music",
--- })
---
--- hl.window_rule({
--- 	match = { class = "^(tauonmb)$" },
--- 	workspace = "special:music",
--- })
---
 -- Notes
 hl.window_rule({
 	match = { class = "^(obsidian)$" },
 	workspace = "special:notes",
 })
--- hl.window_rule({
--- 	match = { class = "^(simplenote)$" },
--- 	workspace = "special:notes",
--- })
---
+
 -- Communication
 hl.window_rule({
 	match = { class = "^(com.rtosta.zapzap)$" },
 	workspace = "special:communication",
 })
 --
--- -- File manager
--- hl.window_rule({
--- 	match = { class = "^(thunar)$" },
--- 	workspace = "special:files",
--- })
+-- File manager
+hl.window_rule({
+	match = { class = "^(dolphin)$" },
+	workspace = "special:files",
+})
+
+-- secrets
+-- File manager
+hl.window_rule({
+	match = { class = "^(org.keepassxc.KeePassXC)$" },
+	workspace = "special:secrets",
+})
 
 -- ==========================================
 -- Decoration & Blur Overrides

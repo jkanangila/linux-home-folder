@@ -45,15 +45,29 @@
       }
     },
     "files": {
-      "thunar": {
+      "dolphin": {
         "enable": true,
         "match": [
           {
-            "class": "thunar"
+            "class": "dolphin"
           }
         ],
         "command": [
-          "thunar"
+          "dolphin"
+        ],
+        "move": true
+      }
+    },
+    "secrets": {
+      "keepassxc": {
+        "enable": true,
+        "match": [
+          {
+            "class": "org.keepassxc.KeePassXC"
+          }
+        ],
+        "command": [
+          "keepssxc"
         ],
         "move": true
       }

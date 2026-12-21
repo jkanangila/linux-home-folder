@@ -12,8 +12,7 @@
         },
         "desktopWidgets": {
             "enabled": true,
-            "entries": [
-            ]
+            "entries": []
         },
         "floorEqualizer": {
             "enabled": true
@@ -105,6 +104,9 @@
             "browser": [
                 "brave"
             ],
+            "explorer": [
+                "dolphin"
+            ],
             "terminal": [
                 "kitty"
             ]
@@ -124,7 +126,7 @@
                 {
                     "enabled": false,
                     "idleAction": [
-                        "suspendThenHibernate"
+                        "hibernate"
                     ],
                     "timeout": 600
                 }
@@ -142,8 +144,7 @@
         "showWithWindows": false
     },
     "notifs": {
-        "sourceRules": [
-        ]
+        "sourceRules": []
     },
     "overview": {
         "enabled": true
@@ -159,6 +160,14 @@
             "enabled": true
         },
         "weatherUnits": "Celsius"
+    },
+    "session": {
+        "commands": {
+            "sleep": [
+                "systemctl",
+                "hibernate"
+            ]
+        }
     },
     "sidebar": {
         "aiChat": false,
